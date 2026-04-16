@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>minilearning | APP O SITIO WEB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#001F3F;
+      --blue:#007BFF;
+      --yellow:#FFD60A;
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#183153;
+      --muted:#6b7a90;
+      --line:#dbe3ef;
+      --shadow:0 14px 30px rgba(18, 38, 63, .10);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(180deg,#eef3fb 0%, #f7f9fc 20%, #f4f7fb 100%);
+      color:var(--text);
+    }
+    .hero{
+      background:linear-gradient(135deg,var(--navy),var(--blue));
+      color:#fff;
+      padding:56px 20px 46px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto -40px -60px auto;
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      background:rgba(255,214,10,.18);
+      filter:blur(6px);
+    }
+    .hero-inner,
+    .container{
+      width:min(1120px, calc(100% - 32px));
+      margin:0 auto;
+      position:relative;
+      z-index:1;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:.9rem;
+      margin-bottom:14px;
+    }
+    .title{
+      margin:0;
+      font-size:clamp(2.3rem, 5vw, 4.4rem);
+      line-height:1;
+      letter-spacing:-.04em;
+      font-weight:800;
+      color:var(--yellow);
+    }
+    .subtitle{
+      margin:14px 0 0;
+      max-width:760px;
+      font-size:1.05rem;
+      opacity:.96;
+    }
+    .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+    .chip{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      color:#fff;
+      font-size:.92rem;
+    }
+    nav.toc{
+      width:min(1120px, calc(100% - 32px));
+      margin:18px auto 0;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    nav.toc a{
+      text-decoration:none;
+      color:var(--navy);
+      background:#fff;
+      border:1px solid var(--line);
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:.92rem;
+      box-shadow:0 4px 10px rgba(18,38,63,.05);
+    }
+    section{
+      width:min(1120px, calc(100% - 32px));
+      margin:22px auto;
+      background:rgba(255,255,255,.72);
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,.7);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:24px;
+    }
+    section h2{
+      margin:0 0 16px;
+      font-size:1.6rem;
+      color:var(--navy);
+    }
+    .muted{color:var(--muted)}
+    .check-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px 18px;
+      align-items:center;
+      padding:6px 0 0;
+      font-size:1rem;
+    }
+    .check{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 14px;
+      box-shadow:0 4px 10px rgba(18,38,63,.04);
+    }
+    .check .box{
+      width:18px;height:18px;border-radius:4px;border:2px solid var(--navy);display:inline-grid;place-items:center;font-weight:700;font-size:.8rem;
+    }
+    .check.checked .box{background:var(--yellow);}
+    .grid{
+      display:grid;
+      gap:16px;
+    }
+    .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 10px 22px rgba(18,38,63,.06);
+    }
+    .card h3{margin:0 0 8px;color:var(--blue);font-size:1.05rem}
+    .card p{margin:0;color:var(--text);line-height:1.6}
+    .placeholder{
+      height:165px;
+      border:2px dashed #bfd0e8;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:14px;
+      background:linear-gradient(180deg,#f8fbff,#f2f7fd);
+      color:#5c6f8a;
+      font-weight:600;
+    }
+    .placeholder.small{height:120px}
+    .component-list{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:14px;
+    }
+    .component{
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:#fff;
+      overflow:hidden;
+    }
+    .component .top{
+      padding:14px 16px;
+      background:linear-gradient(135deg,#eff6ff,#ffffff);
+      border-bottom:1px solid var(--line);
+      font-weight:700;
+      color:var(--navy);
+    }
+    .component .body{padding:16px; color:var(--text); line-height:1.6}
+    .pill{
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#f1f6ff;
+      color:var(--navy);
+      border:1px solid #dbe7fa;
+      margin:4px 6px 0 0;
+      font-size:.9rem;
+      font-weight:500;
+    }
+    .db-flow{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:16px;
+      align-items:center;
+    }
+    .flow-box{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+      text-align:center;
+      box-shadow:0 8px 18px rgba(18,38,63,.05);
+      position:relative;
+      min-height:110px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .flow-box strong{color:var(--blue)}
+    .arrow{
+      font-size:2rem;
+      text-align:center;
+      color:var(--yellow);
+      font-weight:800;
+    }
+    .link-box{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .input-like{
+      background:#f8fbff;
+      border:1px dashed #c8d7eb;
+      border-radius:12px;
+      padding:12px 14px;
+      color:#6b7a90;
+      word-break:break-all;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:fit-content;
+      padding:11px 16px;
+      border-radius:12px;
+      background:var(--yellow);
+      color:var(--navy);
+      text-decoration:none;
+      font-weight:800;
+      box-shadow:0 10px 18px rgba(255,214,10,.22);
+    }
+    .users{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:16px;
+    }
+    .user-role{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:18px;
+      padding:18px;
+    }
+    .user-role h3{margin:0 0 8px; color:var(--navy)}
+    ul{margin:10px 0 0 18px; padding:0; line-height:1.8}
+    .footer{
+      text-align:center;
+      color:#73839b;
+      padding:10px 0 30px;
+      font-size:.95rem;
+    }
+    @media (max-width: 900px){
+      .grid.two,.grid.three,.grid.four{grid-template-columns:1fr}
+      section{padding:18px}
+      .hero{padding:44px 20px 34px}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1 class="title">minilearning</h1>
+      <p class="subtitle">Videojuego educativo diseñado para aprender jugando. Esta página presenta la documentación visual y técnica del sitio web del proyecto, siguiendo los apartados solicitados para la entrega.</p>
+      <div class="chips">
+        <div class="chip">🎮 Aprendizaje interactivo</div>
+        <div class="chip">⭐ Sistema de niveles</div>
+        <div class="chip">🏆 Recompensas</div>
+        <div class="chip">📱 Sitio web del proyecto</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#tipo">Tipo</a>
+    <a href="#capturas">Capturas del diseño</a>
+    <a href="#componentes">Componentes</a>
+    <a href="#base">Base de datos</a>
+    <a href="#mapa">Mapa del sitio</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#enlace">Enlace</a>
+    <a href="#video">Video</a>
+    <a href="#usuarios">Usuarios</a>
+  </nav>
+
+  <section id="tipo">
+    <h2>Tipo</h2>
+    <div class="check-row">
+      <div class="check"><span class="box"></span> App</div>
+      <div class="check checked"><span class="box">X</span> Web</div>
+    </div>
+    <p class="muted" style="margin-top:14px;">El proyecto se desarrolla como un sitio web educativo que presenta el videojuego, sus características, componentes de interfaz, estructura de datos y documentación del sistema.</p>
+  </section>
+
+  <section id="capturas">
+    <h2>Capturas del diseño</h2>
+    <p class="muted">Inserta aquí las imágenes de todas las pantallas del sitio web o del prototipo del juego.</p>
+    <div class="grid two" style="margin-top:16px;">
+      <div class="card">
+        <h3>Pantalla de inicio</h3>
+        <div class="placeholder">Insertar captura de la pantalla de inicio</div>
+      </div>
+      <div class="card">
+        <h3>Menú</h3>
+        <div class="placeholder">Insertar captura del menú principal</div>
+      </div>
+      <div class="card">
+        <h3>Funcionalidades</h3>
+        <div class="placeholder">Insertar captura de una funcionalidad del juego</div>
+      </div>
+      <div class="card">
+        <h3>Pantalla de resultados</h3>
+        <div class="placeholder">Insertar captura de resultados / puntaje / XP</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="componentes">
+    <h2>Diseño de componentes botones - alertas, etc.</h2>
+    <p class="muted">Coordinar con Milo para insertar el diseño final de los componentes visuales.</p>
+    <div class="component-list" style="margin-top:16px;">
+      <div class="component">
+        <div class="top">Botón principal</div>
+        <div class="body">
+          <span class="pill">Iniciar</span>
+          <span class="pill">Jugar</span>
+          <p style="margin-top:12px;">Botón con color amarillo patito para acciones principales.</p>
+        </div>
+      </div>
+      <div class="component">
+        <div class="top">Botón secundario</div>
+        <div class="body">
+          <span class="pill">Volver</span>
+          <span class="pill">Menú</span>
+          <p style="margin-top:12px;">Botón azul eléctrico para navegación secundaria.</p>
+        </div>
+      </div>
+      <div class="component">
+        <div class="top">Alerta / aviso</div>
+        <div class="body">
+          <div class="placeholder small">Insertar alerta visual</div>
+          <p style="margin-top:12px;">Mensaje emergente para aciertos, errores o avances.</p>
+        </div>
+      </div>
+      <div class="component">
+        <div class="top">Tarjeta de progreso</div>
+        <div class="body">
+          <div class="placeholder small">Insertar tarjeta de XP / nivel</div>
+          <p style="margin-top:12px;">Componente para mostrar XP, nivel o logros.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="base">
+    <h2>Diseño de la Base de Datos</h2>
+    <p class="muted">Estructura básica para organizar usuarios, preguntas y progreso del jugador.</p>
+    <div class="db-flow" style="margin-top:16px;">
+      <div class="flow-box">
+        <strong>Usuarios</strong>
+        <span>Nombre, rol, progreso</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-box">
+        <strong>Preguntas</strong>
+        <span>Enunciado, opciones, respuesta correcta</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-box">
+        <strong>Progreso</strong>
+        <span>Nivel, XP, aciertos</span>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:16px;">
+      <div class="card">
+        <h3>Tabla / colección usuarios</h3>
+        <div class="placeholder small">id · nombre · rol · nivel · xp</div>
+      </div>
+      <div class="card">
+        <h3>Tabla / colección preguntas</h3>
+        <div class="placeholder small">id · pregunta · opciones · respuesta_correcta</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mapa">
+    <h2>Mapa del Sitio Web</h2>
+    <p class="muted">Representa la navegación general del sitio web de minilearning.</p>
+    <div class="grid four" style="margin-top:16px; align-items:stretch;">
+      <div class="card">
+        <h3>Inicio</h3>
+        <div class="placeholder small">Página principal</div>
+      </div>
+      <div class="card">
+        <h3>Sobre el juego</h3>
+        <div class="placeholder small">Descripción del proyecto</div>
+      </div>
+      <div class="card">
+        <h3>Diseño / Capturas</h3>
+        <div class="placeholder small">Pantallas y componentes</div>
+      </div>
+      <div class="card">
+        <h3>Recursos</h3>
+        <div class="placeholder small">Base de datos, enlace y video</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="herramientas">
+    <h2>Herramientas de desarrollo</h2>
+    <div class="grid two" style="margin-top:16px;">
+      <div class="card">
+        <h3>Frontend</h3>
+        <p>HTML, CSS y JavaScript.</p>
+      </div>
+      <div class="card">
+        <h3>Backend</h3>
+        <p>Firebase.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="enlace">
+    <h2>Enlace de descarga o visualización</h2>
+    <div class="link-box">
+      <p style="margin:0;">Inserte el link del HTML, repositorio de GitHub o sitio web publicado.</p>
+      <div class="input-like">https://github.com/usuario/minilearning</div>
+      <a class="btn" href="#" onclick="return false;">Abrir enlace</a>
+    </div>
+  </section>
+
+  <section id="video">
+    <h2>Video de funcionamiento</h2>
+    <div class="link-box">
+      <p style="margin:0;">Inserte aquí el link del video de funcionamiento de la APP o del sitio web.</p>
+      <div class="input-like">https://youtu.be/xxxxxxxxxxx</div>
+      <a class="btn" href="#" onclick="return false;">Ver video</a>
+    </div>
+  </section>
+
+  <section id="usuarios">
+    <h2>Usuarios del Sitio Web o App</h2>
+    <p class="muted">Listado de usuarios con roles y permisos asignados.</p>
+    <div class="users" style="margin-top:16px;">
+      <div class="user-role">
+        <h3>Administrador</h3>
+        <ul>
+          <li>Gestiona contenido y preguntas.</li>
+          <li>Administra usuarios y progreso.</li>
+          <li>Supervisa el funcionamiento del sitio.</li>
+        </ul>
+      </div>
+      <div class="user-role">
+        <h3>Estudiante</h3>
+        <ul>
+          <li>Accede al juego.</li>
+          <li>Responde preguntas y gana XP.</li>
+          <li>Visualiza su progreso y logros.</li>
+        </ul>
+      </div>
+      <div class="user-role">
+        <h3>Docente / Tutor</h3>
+        <ul>
+          <li>Revisa resultados.</li>
+          <li>Observa el avance del estudiante.</li>
+          <li>Usa el sitio como apoyo educativo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
+
+
